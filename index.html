@@ -167,7 +167,46 @@ footer{
   <button class="action" onclick="instructions()">
    PAYMENT INSTRUCTIONS
   </button>
+<button class="tg-pay-btn" onclick="sendTelegramProof()">✈️ SEND SCREENSHOT ON TELEGRAM</button>
+  <style>
+  .tg-pay-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 320px;
+    margin: 14px auto 0 auto;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #0088cc, #00b4db);
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 14px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(0, 136, 204, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .tg-pay-btn:active {
+    transform: scale(0.97);
+  }
+</style>
 
+<script>
+  function sendTelegramProof() {
+    if (typeof selectedAmount === "undefined" || selectedAmount === 0) {
+      alert("Please select a package first!");
+      return;
+    }
+    const pkgName = typeof selectedPackage !== "undefined" ? selectedPackage : "Gaming Pack";
+    const msg = `Hi XYZ GLORY, maine ₹${selectedAmount} ka ${pkgName} pay kar diya hai. Ye raha payment screenshot:`;
+    const tgUrl = `https://t.me{encodeURIComponent(msg)}`;
+    window.open(tgUrl, "_blank");
+  }
+</script>
   <p class="note">
    1. Select your package.<br>
    2. Scan the QR using your UPI app.<br>
