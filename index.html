@@ -169,6 +169,19 @@ footer{
   </button>
 <button class=" const tgUrl = "https://t.me" + encodeURIComponent(msg);
  onclick="sendTelegramProof()">✈️ SEND SCREENSHOT ON TELEGRAM</button>
+  <script>
+  function sendTelegramProof() {
+    if (typeof selectedAmount === "undefined" || selectedAmount === 0) {
+      alert("Please select a package first!");
+      return;
+    }
+    var pkgName = typeof selectedPackage !== "undefined" ? selectedPackage : "Gaming Pack";
+    var msg = "Hi XYZ GLORY, maine Rs." + selectedAmount + " ka " + pkgName + " pay kar diya hai. Ye raha payment screenshot:";
+    var tgUrl = "https://t.me" + encodeURIComponent(msg);
+    window.open(tgUrl, "_blank");
+  }
+</script>
+
   <style>
   .tg-pay-btn {
     display: flex;
