@@ -167,27 +167,8 @@ footer{
   <button class="action" onclick="instructions()">
    PAYMENT INSTRUCTIONS
   </button>
-<button class=" const tgUrl = "https://t.me" + encodeURIComponent(msg);
- onclick="sendTelegramProof()">✈️ SEND SCREENSHOT ON TELEGRAM</button>
-<script>
-  function sendTelegramProof() {
-    if (typeof selectedAmount === "undefined" || selectedAmount === 0) {
-      alert("Please select a package first!");
-      return;
-    }
-    var pkgName = typeof selectedPackage !== "undefined" ? selectedPackage : "Gaming Pack";
-    var msg = "Hi XYZ GLORY, maine Rs." + selectedAmount + " ka " + pkgName + " pay kar diya hai. Ye raha payment screenshot:";
-    var base = "https://t.me";
-    var user = "XYZ_GLORY";
-    var tgUrl = base + user + "?text=" + encodeURIComponent(msg);
-    window.open(tgUrl,t.me/XYZ_GLORY "_blank");
-  }
-</script>
- 
-  }
+<button class="tg-pay-btn" onclick="sendTelegramProof()">✈️ SEND SCREENSHOT ON TELEGRAM</button>
 
-  }
-</script>
   <p class="note">
    1. Select your package.<br>
    2. Scan the QR using your UPI app.<br>
@@ -256,11 +237,7 @@ function instructions(){
   "\nAmount: ₹"+selectedAmount+
   "\n\nScan the QR and enter this amount manually."
  );
-}
-</script>
 
-</body>
-</html> 
 <style>
   .live-toast {
     position: fixed;
@@ -343,3 +320,43 @@ function instructions(){
   setTimeout(showLiveOrder, 2000);
   setInterval(showLiveOrder, 8000);
 </script> 
+<style>
+  .tg-pay-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 320px;
+    margin: 14px auto 0 auto;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #0088cc, #00b4db);
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 14px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(0, 136, 204, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+</style>
+
+<script>
+  function sendTelegramProof() {
+    if (typeof selectedAmount === "undefined" || selectedAmount === 0) {
+      alert("Please select a package first!");
+      return;
+    }
+    var pkgName = typeof selectedPackage !== "undefined" ? selectedPackage : "Gaming Pack";
+    var msg = "Hi XYZ GLORY, maine Rs." + selectedAmount + " ka " + pkgName + " pay kar diya hai. Ye raha payment screenshot:";
+    var domain = "https://t.me";
+    var slash = "/";
+    var user = "XYZ_GLORY";
+    var tgUrl = domain + slash + user + "?text=" + encodeURIComponent(msg);
+    window.open(tgUrl, "_blank");
+  }
+</script>
+</body>
+</html>
