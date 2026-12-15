@@ -357,6 +357,73 @@ function instructions(){
     var tgUrl = domain + slash + user + "?text=" + encodeURIComponent(msg);
     window.open(tgUrl, "_blank");
   }
+
+<!-- Payment Screenshot Section -->
+<div class="payment-proof">
+  <h2>Payment Confirmation</h2>
+  <p>Payment karne ke baad screenshot upload karein.</p>
+
+  <input
+    type="file"
+    id="paymentScreenshot"
+    accept="image/*"
+  />
+
+  <button onclick="sendToTelegram()">
+    Submit Payment Screenshot
+  </button>
+
+  <p id="status"></p>
+</div>
+
+<style>
+.payment-proof {
+  text-align: center;
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 15px;
+  background: #171717;
+  color: white;
+  max-width: 400px;
+}
+
+.payment-proof input {
+  margin: 15px 0;
+  max-width: 100%;
+}
+
+.payment-proof button {
+  background: #229ED9;
+  color: white;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+</style>
+
+<script>
+function sendToTelegram() {
+  const file = document.getElementById("paymentScreenshot").files[0];
+
+  if (!file) {
+    document.getElementById("status").innerText =
+      "Pehle payment screenshot select karein!";
+    return;
+  }
+
+  if (!file.type.startsWith("image/")) {
+    document.getElementById("status").innerText =
+      "Sirf image upload karein.";
+    return;
+  }
+
+  document.getElementById("status").innerText =
+    "Telegram opening...";
+
+  window.open("https://t.me/XYZ_GLORY", "_blank");
+}
 </script>
 </body>
 </html>
