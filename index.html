@@ -240,4 +240,86 @@ function instructions(){
 </script>
 
 </body>
-</html>
+</html> 
+<style>
+  .live-toast {
+    position: fixed;
+    bottom: 20px;
+    left: 15px;
+    right: 15px;
+    max-width: 350px;
+    margin: 0 auto;
+    background: rgba(18, 12, 32, 0.96);
+    border: 1px solid #a855f7;
+    box-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
+    color: #ffffff;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 9999;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+    pointer-events: none;
+  }
+  .live-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .live-dot {
+    width: 10px;
+    height: 10px;
+    background: #22c55e;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #22c55e;
+    flex-shrink: 0;
+  }
+</style>
+
+<div id="liveToast" class="live-toast">
+  <div class="live-dot"></div>
+  <div id="liveToastText">⚡ Rahul just purchased GOLD (12bots) - 2 mins ago</div>
+</div>
+
+<script>
+  const buyerNames = [
+    "Rahul", "Aman", "Vikas", "Rohit", "Karan", "Aryan", "Sahil", "Deepak",
+    "Ankit", "Nitin", "Harsh", "Yash", "Mohit", "Sumit", "Abhishek", "Kartik",
+    "Arjun", "Ritik", "Manish", "Gaurav", "Tushar", "Prince", "Vishal", "Ajay",
+    "Sandeep", "Rohan", "Dev", "Lakshay", "Aditya", "Pankaj"
+  ];
+
+  const packList = [
+    "PREMIUM (16bots)",
+    "GOLD (12bots)",
+    "SILVER (8bots)",
+    "BASIC (4bots)"
+  ];
+
+  const timeAgoList = [
+    "Just now", "1 min ago", "2 mins ago", "3 mins ago", "4 mins ago", "5 mins ago"
+  ];
+
+  const toastEl = document.getElementById("liveToast");
+  const toastTextEl = document.getElementById("liveToastText");
+
+  function showLiveOrder() {
+    const randomName = buyerNames[Math.floor(Math.random() * buyerNames.length)];
+    const randomPack = packList[Math.floor(Math.random() * packList.length)];
+    const randomTime = timeAgoList[Math.floor(Math.random() * timeAgoList.length)];
+    const icon = randomPack.includes("PREMIUM") ? "🔥" : "⚡";
+
+    toastTextEl.textContent = `${icon} ${randomName} just purchased ${randomPack} - ${randomTime}`;
+    toastEl.classList.add("show");
+
+    setTimeout(() => {
+      toastEl.classList.remove("show");
+    }, 4500);
+  }
+
+  setTimeout(showLiveOrder, 2000);
+  setInterval(showLiveOrder, 8000);
+</script> 
