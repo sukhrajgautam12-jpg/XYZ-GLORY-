@@ -120,24 +120,24 @@ footer{
 
  <div class="packages">
 
-  <div class="package" onclick="choose(this,'Basic Design',19)">
+  <div class="package" onclick="choose(this,'Basic Design',49)">
    <h3>BASIC</h3>
-   <div class="price">₹19</div> (4bots)
+   <div class="price">₹49</div>
   </div>
 
-  <div class="package" onclick="choose(this,'Silver Design',49)">
+  <div class="package" onclick="choose(this,'Silver Design',99)">
    <h3>SILVER</h3>
-   <div class="price">₹49</div> (8bots) 
+   <div class="price">₹99</div>
   </div>
 
-  <div class="package" onclick="choose(this,'Gold Design',99)">
+  <div class="package" onclick="choose(this,'Gold Design',199)">
    <h3>GOLD</h3>
-   <div class="price">₹99</div> (12bots)
+   <div class="price">₹199</div>
   </div>
 
-  <div class="package" onclick="choose(this,'Premium Design',199)">
+  <div class="package" onclick="choose(this,'Premium Design',299)">
    <h3>PREMIUM</h3>
-   <div class="price">₹199</div> (16bots)
+   <div class="price">₹299</div>
   </div>
 
  </div>
@@ -167,7 +167,6 @@ footer{
   <button class="action" onclick="instructions()">
    PAYMENT INSTRUCTIONS
   </button>
-<button class="tg-pay-btn" onclick="sendTelegramProof()">✈️ SEND SCREENSHOT ON TELEGRAM</button>
 
   <p class="note">
    1. Select your package.<br>
@@ -237,193 +236,8 @@ function instructions(){
   "\nAmount: ₹"+selectedAmount+
   "\n\nScan the QR and enter this amount manually."
  );
-
-<style>
-  .live-toast {
-    position: fixed;
-    bottom: 20px;
-    left: 15px;
-    right: 15px;
-    max-width: 350px;
-    margin: 0 auto;
-    background: rgba(18, 12, 32, 0.96);
-    border: 1px solid #a855f7;
-    box-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
-    color: #ffffff;
-    padding: 12px 16px;
-    border-radius: 12px;
-    font-size: 13px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    z-index: 9999;
-    opacity: 0;
-    transform: translateY(20px);
-    transition: all 0.5s ease;
-    pointer-events: none;
-  }
-  .live-toast.show {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .live-dot {
-    width: 10px;
-    height: 10px;
-    background: #22c55e;
-    border-radius: 50%;
-    box-shadow: 0 0 8px #22c55e;
-    flex-shrink: 0;
-  }
-</style>
-
-<div id="liveToast" class="live-toast">
-  <div class="live-dot"></div>
-  <div id="liveToastText">⚡ Rahul just purchased GOLD (12bots) - 2 mins ago</div>
-</div>
-
-<script>
-  const buyerNames = [
-    "Rahul", "Aman", "Vikas", "Rohit", "Karan", "Aryan", "Sahil", "Deepak",
-    "Ankit", "Nitin", "Harsh", "Yash", "Mohit", "Sumit", "Abhishek", "Kartik",
-    "Arjun", "Ritik", "Manish", "Gaurav", "Tushar", "Prince", "Vishal", "Ajay",
-    "Sandeep", "Rohan", "Dev", "Lakshay", "Aditya", "Pankaj"
-  ];
-
-  const packList = [
-    "PREMIUM (16bots)",
-    "GOLD (12bots)",
-    "SILVER (8bots)",
-    "BASIC (4bots)"
-  ];
-
-  const timeAgoList = [
-    "Just now", "1 min ago", "2 mins ago", "3 mins ago", "4 mins ago", "5 mins ago"
-  ];
-
-  const toastEl = document.getElementById("liveToast");
-  const toastTextEl = document.getElementById("liveToastText");
-
-  function showLiveOrder() {
-    const randomName = buyerNames[Math.floor(Math.random() * buyerNames.length)];
-    const randomPack = packList[Math.floor(Math.random() * packList.length)];
-    const randomTime = timeAgoList[Math.floor(Math.random() * timeAgoList.length)];
-    const icon = randomPack.includes("PREMIUM") ? "🔥" : "⚡";
-
-    toastTextEl.textContent = `${icon} ${randomName} just purchased ${randomPack} - ${randomTime}`;
-    toastEl.classList.add("show");
-
-    setTimeout(() => {
-      toastEl.classList.remove("show");
-    }, 4500);
-  }
-
-  setTimeout(showLiveOrder, 2000);
-  setInterval(showLiveOrder, 8000);
-</script> 
-<style>
-  .tg-pay-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    max-width: 320px;
-    margin: 14px auto 0 auto;
-    padding: 14px 20px;
-    background: linear-gradient(135deg, #0088cc, #00b4db);
-    color: #ffffff;
-    font-weight: bold;
-    font-size: 14px;
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
-    box-shadow: 0 0 18px rgba(0, 136, 204, 0.5);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-</style>
-
-<script>
-  function sendTelegramProof() {
-    if (typeof selectedAmount === "undefined" || selectedAmount === 0) {
-      alert("Please select a package first!");
-      return;
-    }
-    var pkgName = typeof selectedPackage !== "undefined" ? selectedPackage : "Gaming Pack";
-    var msg = "Hi XYZ GLORY, maine Rs." + selectedAmount + " ka " + pkgName + " pay kar diya hai. Ye raha payment screenshot:";
-    var domain = "https://t.me";
-    var slash = "/";
-    var user = "XYZ_GLORY";
-    var tgUrl = domain + slash + user + "?text=" + encodeURIComponent(msg);
-    window.open(tgUrl, "_blank");
-  }
-
-<!-- Payment Screenshot Section -->
-<div class="payment-proof">
-  <h2>Payment Confirmation</h2>
-  <p>Payment karne ke baad screenshot upload karein.</p>
-
-  <input
-    type="file"
-    id="paymentScreenshot"
-    accept="image/*"
-  />
-
-  <button onclick="sendToTelegram()">
-    Submit Payment Screenshot
-  </button>
-
-  <p id="status"></p>
-</div>
-
-<style>
-.payment-proof {
-  text-align: center;
-  padding: 20px;
-  margin: 20px auto;
-  border-radius: 15px;
-  background: #171717;
-  color: white;
-  max-width: 400px;
-}
-
-.payment-proof input {
-  margin: 15px 0;
-  max-width: 100%;
-}
-
-.payment-proof button {
-  background: #229ED9;
-  color: white;
-  border: none;
-  padding: 13px 20px;
-  border-radius: 8px;
-  font-size: 16px;
-  cursor: pointer;
-}
-</style>
-
-<script>
-function sendToTelegram() {
-  const file = document.getElementById("paymentScreenshot").files[0];
-
-  if (!file) {
-    document.getElementById("status").innerText =
-      "Pehle payment screenshot select karein!";
-    return;
-  }
-
-  if (!file.type.startsWith("image/")) {
-    document.getElementById("status").innerText =
-      "Sirf image upload karein.";
-    return;
-  }
-
-  document.getElementById("status").innerText =
-    "Telegram opening...";
-
-  window.open("https://t.me/XYZ_GLORY", "_blank");
 }
 </script>
+
 </body>
 </html>
